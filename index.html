@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earthworks QA Checklist — Lidl LGZ Bozhurishte</title>
+<style>
+  :root{
+    --navy:#00234c;
+    --blue:#0065a4;
+    --sky:#e8f2f9;
+    --teal:#00a3ad;
+    --amber:#f5a800;
+    --red:#c8102e;
+    --green:#2e8540;
+    --ink:#1a2430;
+    --grey:#5f6b7a;
+    --line:#d9e1e8;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+
+  header{background:linear-gradient(100deg,var(--navy) 0%,var(--blue) 70%,var(--teal) 100%);color:#fff;padding:28px 32px 22px}
+  header .brand{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px}
+  header h1{font-size:1.55rem;font-weight:600;letter-spacing:.2px}
+  header .tag{font-size:.78rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:3px 10px;border-radius:20px}
+  header p{margin-top:6px;font-size:.9rem;opacity:.9;max-width:900px}
+  header .meta{margin-top:10px;font-size:.78rem;opacity:.75}
+
+  .progressWrap{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:10px 32px;display:flex;align-items:center;gap:14px}
+  .bar{flex:1;height:10px;background:var(--sky);border-radius:6px;overflow:hidden}
+  .bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .3s}
+  #pct{font-size:.85rem;font-weight:600;color:var(--navy);min-width:110px;text-align:right}
+  .reset{font-size:.75rem;color:var(--grey);cursor:pointer;border:1px solid var(--line);background:#fff;padding:4px 10px;border-radius:6px}
+  .reset:hover{color:var(--red);border-color:var(--red)}
+
+  main{max-width:1080px;margin:0 auto;padding:26px 32px 60px}
+
+  .golden{background:var(--sky);border-left:5px solid var(--blue);border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:26px;font-size:.92rem}
+  .golden b{color:var(--navy)}
+
+  details{border:1px solid var(--line);border-radius:10px;margin-bottom:14px;background:#fff;overflow:hidden}
+  details[open]{box-shadow:0 2px 10px rgba(0,35,76,.07)}
+  summary{cursor:pointer;list-style:none;padding:15px 18px;display:flex;align-items:center;gap:12px;user-select:none;background:#fff}
+  summary::-webkit-details-marker{display:none}
+  summary:hover{background:#f7fafc}
+  .chev{width:22px;height:22px;flex:none;border-radius:50%;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:transform .25s}
+  details[open] .chev{transform:rotate(90deg);background:var(--blue);color:#fff}
+  .sumtitle{font-weight:600;color:var(--navy);font-size:1.02rem;flex:1}
+  .count{font-size:.72rem;color:var(--grey);background:#f1f5f8;border:1px solid var(--line);padding:2px 9px;border-radius:14px}
+  .pill{font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:14px;letter-spacing:.4px;text-transform:uppercase}
+  .pill.field{background:#e5f0fa;color:var(--blue)}
+  .pill.lab{background:#e9f7f0;color:var(--green)}
+  .pill.rule{background:#fdf3e0;color:#9a6b00}
+
+  .body{padding:4px 18px 18px;border-top:1px solid var(--line)}
+  .ref{display:inline-block;font-size:.7rem;color:var(--blue);background:var(--sky);border-radius:4px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0 6px}
+  th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600;font-size:.78rem}
+  td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:top}
+  tr:nth-child(even) td{background:#f8fbfd}
+  .val{font-weight:700;color:var(--navy);white-space:nowrap}
+
+  ul.check{list-style:none;margin-top:8px}
+  ul.check li{display:flex;gap:11px;align-items:flex-start;padding:8px 6px;border-bottom:1px dashed var(--line)}
+  ul.check li:last-child{border-bottom:none}
+  ul.check input[type=checkbox]{width:19px;height:19px;flex:none;margin-top:2px;accent-color:var(--blue);cursor:pointer}
+  ul.check label{cursor:pointer;font-size:.9rem}
+  ul.check li.done label{color:var(--grey);text-decoration:line-through}
+  .why{display:block;font-size:.76rem;color:var(--grey);margin-top:2px}
+
+  .warn{background:#fdecef;border-left:4px solid var(--red);padding:10px 14px;border-radius:0 6px 6px 0;font-size:.84rem;margin-top:10px}
+  .tip{background:#eaf7ee;border-left:4px solid var(--green);padding:10px 14px;border-radius:0 6px 6px 0;font-size:.84rem;margin-top:10px}
+
+  footer{border-top:1px solid var(--line);padding:18px 32px;font-size:.75rem;color:var(--grey);text-align:center}
+  @media print{
+    .progressWrap,.reset{display:none}
+    details{page-break-inside:avoid}
+    summary .chev{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Earthworks &amp; Ground QA — Field and Laboratory Testing Checklist</h1>
+    <span class="tag">LIDL LGZ Bozhurishte</span>
+  </div>
+  <p>Requirements compiled exclusively from Lidl internal documents: <b>Handbook Quality Assurance — Ground Investigation and Earthworks in Warehouse Construction 2023</b> ("QS Handbook") and <b>Construction Description Logistics Centre INT 2021, §3.2.2.2</b> ("BBS"). For site use — every test below must exist as a written record before the layer is covered.</p>
+  <div class="meta">Compiled by the Independent Technical Reviewer (Geotechnical Works) · July 2026 · Informative aid — the source documents govern.</div>
+</header>
+
+<div class="progressWrap">
+  <div class="bar"><div id="fill"></div></div>
+  <span id="pct">0 / 0 checked</span>
+  <button class="reset" onclick="resetAll()">Reset</button>
+</div>
+
+<main>
+
+<div class="golden">
+  <b>The golden rule:</b> every layer placed = <b>plate test + density</b> · every new material = <b>Proctor + grading</b> · every 5,000 t = <b>one grading</b> · <b>nothing untested gets covered.</b>
+</div>
+
+<!-- ================= FIELD ================= -->
+
+<details open>
+  <summary><span class="chev">&#10148;</span><span class="sumtitle">1 · Static Plate Load Test — E<sub>V2</sub> and E<sub>V2</sub>/E<sub>V1</sub></span><span class="pill field">Field</span><span class="count" data-count></span></summary>
+  <div class="body">
+    <p style="font-size:.86rem;margin-top:10px">Plate Ø300 mm to <b>DIN 18134</b>. The single most important acceptance test. It gives two numbers: stiffness (E<sub>V2</sub>) and compaction quality (the ratio E<sub>V2</sub>/E<sub>V1</sub> — a high ratio means the layer was poorly compacted). <span class="ref">QS Handbook §6.1, "Hall area" tables</span></p>
+    <table>
+      <tr><th>Layer being accepted</th><th>E<sub>V2</sub> min.</th><th>E<sub>V2</sub>/E<sub>V1</sub> max.</th><th>Frequency</th></tr>
+      <tr><td>Earth subgrade (formation)</td><td class="val">80 MN/m²<br><span style="font-weight:400;font-size:.75rem">(45 if frost-susceptible — BBS)</span></td><td class="val">2.3</td><td>1 per commenced 750 m²</td></tr>
+      <tr><td>Foundation base level</td><td class="val">80 MN/m²</td><td class="val">2.3</td><td>1 per commenced 750 m²</td></tr>
+      <tr><td>Backfill — every installation layer</td><td class="val">80 MN/m²</td><td class="val">2.3</td><td>3 per 1,000 m² at start, then 1 per 750 m², min. every 2nd layer</td></tr>
+      <tr><td>Frost protection + gravel base (STS)</td><td class="val">120 MN/m²</td><td class="val">2.2</td><td>1 per commenced 750 m²</td></tr>
+      <tr><td>Pallet racking / flow-rack zones</td><td class="val">150 MN/m²</td><td class="val">2.2</td><td>1 per commenced 750 m²</td></tr>
+    </table>
+    <ul class="check">
+      <li><input type="checkbox" id="c1"><label for="c1">Test positions marked on a layout plan before testing<span class="why">so the 750 m² coverage can be demonstrated afterwards</span></label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Layer rested ≥ 24 h and protected from rain/frost before the test<span class="why">QS Handbook §6.1 — testing a fresh or soaked layer is invalid</span></label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">Both E<sub>V2</sub> and the ratio E<sub>V2</sub>/E<sub>V1</sub> reported (not E<sub>V2</sub> alone)</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">Result compared against the value for the correct layer (80 / 120 / 150)</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">Failed area re-compacted or replaced and <b>re-tested</b> — never averaged away<span class="why">QS Handbook §5.1: stabilise with binder or exchange the soil</span></label></li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary><span class="chev">&#10148;</span><span class="sumtitle">2 · Light Drop Plate — E<sub>Vd</sub> (quick check)</span><span class="pill field">Field</span><span class="count" data-count></span></summary>
+  <div class="body">
+    <p style="font-size:.86rem;margin-top:10px">Dynamic plate to <b>TP BF-StB Part 8.3</b>. Fast screening between static tests — it <b>supplements</b>, never replaces, the static plate. <span class="ref">QS Handbook §6.1</span></p>
+    <table>
+      <tr><th>Layer</th><th>E<sub>Vd</sub> min.</th><th>Scope</th></tr>
+      <tr><td>Earth subgrade / backfill layers</td><td class="val">40 MN/m²</td><td>1 supplementary per static test</td></tr>
+      <tr><td>Frost protection / gravel base</td><td class="val">60 MN/m²</td><td>1 supplementary per static test</td></tr>
+    </table>
+    <ul class="check">
+      <li><input type="checkbox" id="c6"><label for="c6">Use of dynamic plates <b>authorised by the Client</b> in writing<span class="why">QS Handbook footnote — mandatory precondition</span></label></li>
+      <li><input type="checkbox" id="c7"><label for="c7">Site correlation established: 4 dynamic tests immediately beside one static plate test<span class="why">the conversion factor E<sub>V2</sub>/E<sub>Vd</sub> is site-specific, never assumed</span></label></li>
+      <li><input type="checkbox" id="c8"><label for="c8">Correlation re-checked when material source or moisture conditions change</label></li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary><span class="chev">&#10148;</span><span class="sumtitle">3 · Degree of Compaction — D<sub>Pr</sub></span><span class="pill field">Field</span><span class="count" data-count></span></summary>
+  <div class="body">
+    <p style="font-size:.86rem;margin-top:10px">In-situ density to <b>DIN 18125</b>, referenced to the Proctor density from <b>DIN 18127</b>. <span class="ref">QS Handbook §5.1, §6.1 · BBS §3.2.2.2</span></p>
+    <table>
+      <tr><th>Where</th><th>Requirement</th><th>Frequency</th></tr>
+      <tr><td>Backfill / subgrade (QS Handbook)</td><td class="val">D<sub>Pr</sub> ≥ 98 %</td><td>1 per 750 m², min. every 2nd layer</td></tr>
+      <tr><td>Frost-susceptible soil (BBS)</td><td class="val">D<sub>Pr</sub> ≥ 97 %</td><td rowspan="2">per BBS §3.2.2.2</td></tr>
+      <tr><td>Non-frost-susceptible coarse soil (BBS)</td><td class="val">D<sub>Pr</sub> ≥ 100 %</td></tr>
+      <tr><td>Pipe trench backfill</td><td class="val">D<sub>Pr</sub> ≥ 98–100 %</td><td>1 per 100 m of trench, per metre of depth</td></tr>
+    </table>
+    <ul class="check">
+      <li><input type="checkbox" id="c9"><label for="c9">A valid <b>Proctor reference curve exists for this exact material source</b><span class="why">without it D<sub>Pr</sub> cannot be computed at all — the most common file gap</span></label></li>
+      <li><input type="checkbox" id="c10"><label for="c10">Density tested at least every 2nd layer, results per layer recorded</label></li>
+      <li><input type="checkbox" id="c11"><label for="c11">Trenches: tested per 100 m and per metre depth; stable clay checked with light dynamic probing, n<sub>10</sub> ≥ 10</label></li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary><span class="chev">&#10148;</span><span class="sumtitle">4 · Materials Control &amp; Grading</span><span class="pill lab">Lab</span><span class="count" data-count></span></summary>
+  <div class="body">
+    <p style="font-size:.86rem;margin-top:10px">Grain-size distribution to <b>DIN EN 933-1</b>; permitted fill materials per <b>QS Handbook §5.1</b> (ZTV E-StB point 10.2.4).</p>
+    <table>
+      <tr><th>Check</th><th>Requirement</th><th>Frequency</th></tr>
+      <tr><td>Grading of ballast / crushed stone</td><td class="val">per declared envelope</td><td><b>1 test per 5,000 t</b> installed</td></tr>
+      <tr><td>Permitted fill materials</td><td colspan="2">SW, GW · SU, ST, GU, GT · crushed rock 0/100 with <b>&lt; 15 %</b> fines &lt; 0.063 mm · recycled only with installation licence, not in groundwater fluctuation zone, not at infiltration systems</td></tr>
+    </table>
+    <ul class="check">
+      <li><input type="checkbox" id="c12"><label for="c12">Declaration of Performance (CE, EN 13242) on file for <b>every</b> source/quarry</label></li>
+      <li><input type="checkbox" id="c13"><label for="c13">Delivery notes / weighbridge tickets link tonnage → source → zone → layer<span class="why">traceability: a DoP without quantities proves nothing about what is in the ground</span></label></li>
+      <li><input type="checkbox" id="c14"><label for="c14">Site grading tests running at 1 / 5,000 t (not only the producer's certificates)</label></li>
+      <li><input type="checkbox" id="c15"><label for="c15">Fines content of each source checked against the project limit<span class="why">note the designer's 0–63 "sand fraction &lt; 7 %" clause — request written clarification for f7/f9 materials</span></label></li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary><span class="chev">&#10148;</span><span class="sumtitle">5 · Laboratory Tests (investigation &amp; suitability)</span><span class="pill lab">Lab</span><span class="count" data-count></span></summary>
+  <div class="body">
+    <ul class="check">
+      <li><input type="checkbox" id="c16"><label for="c16">Proctor test — <b>DIN 18127</b> — reference density per material<span class="why">QS Handbook §3.2.1 / §6.1</span></label></li>
+      <li><input type="checkbox" id="c17"><label for="c17">Water content — <b>DIN EN ISO 17892-1</b> — random checks; per suitability test where soil is stabilised</label></li>
+      <li><input type="checkbox" id="c18"><label for="c18">Grain-size distribution — <b>DIN EN 933-1 / DIN 18196</b> classification</label></li>
+      <li><input type="checkbox" id="c19"><label for="c19">Oedometer (compressibility) — investigation phase<span class="why">QS Handbook §3.2.1 — feeds the settlement calculations</span></label></li>
+      <li><input type="checkbox" id="c20"><label for="c20">Chemical-analytical tests (contamination) — investigation phase<span class="why">QS Handbook §3.2.2</span></label></li>
+      <li><input type="checkbox" id="c21"><label for="c21">Binder stabilisation (if used): suitability tests per <b>FGSV 551</b> — binder type &amp; dosage<span class="why">QS Handbook §5.3 — limited below +5 °C, forbidden in frost</span></label></li>
+    </ul>
+  </div>
+</details>
+
+<!-- ================= RULES ================= -->
+
+<details>
+  <summary><span class="chev">&#10148;</span><span class="sumtitle">6 · Execution Rules That Make Tests Valid</span><span class="pill rule">Rules</span><span class="count" data-count></span></summary>
+  <div class="body">
+    <ul class="check">
+      <li><input type="checkbox" id="c22"><label for="c22">Layers max. <b>40 cm loose / 30 cm compacted</b>; smooth roller ≥ 10 t<span class="why">QS Handbook §5.2</span></label></li>
+      <li><input type="checkbox" id="c23"><label for="c23">Each layer level, with drainage gradient; dynamic compaction in several passes</label></li>
+      <li><input type="checkbox" id="c24"><label for="c24">Surface-water drainage (ditches / pump sumps) operating <b>ahead of</b> excavation<span class="why">QS Handbook §5.1</span></label></li>
+      <li><input type="checkbox" id="c25"><label for="c25">Layer rested ≥ 24 h before testing; covered / protected from precipitation and frost</label></li>
+      <li><input type="checkbox" id="c26"><label for="c26">Failing subgrade → binder stabilisation or soil exchange — then re-test</label></li>
+    </ul>
+    <div class="warn"><b>Never</b> cover a layer without its test record, and never pour blinding concrete on a formation that has not been accepted (geologist protocol per foundation, no pouring in wet weather).</div>
+  </div>
+</details>
+
+<details>
+  <summary><span class="chev">&#10148;</span><span class="sumtitle">7 · Monitoring, Records &amp; Deviations</span><span class="pill rule">Rules</span><span class="count" data-count></span></summary>
+  <div class="body">
+    <ul class="check">
+      <li><input type="checkbox" id="c27"><label for="c27"><b>In-house AND external monitoring active from the first day of earthworks</b><span class="why">QS Handbook §6.1 — not optional</span></label></li>
+      <li><input type="checkbox" id="c28"><label for="c28">Independent specialised office engaged for compaction control<span class="why">QS Handbook §5.2: "absolutely required"</span></label></li>
+      <li><input type="checkbox" id="c29"><label for="c29">All results transmitted to the Employer, per layer and per zone<span class="why">BBS §3.2.2: testing performed and results presented to the Employer</span></label></li>
+      <li><input type="checkbox" id="c30"><label for="c30">Deviations handled through the formal deviation procedure — not solved ad hoc on site<span class="why">QS Handbook §8</span></label></li>
+    </ul>
+    <div class="tip"><b>File test:</b> for any square metre of the site you should be able to answer, from paper alone: what material is there, from which quarry, when placed, in how many layers, who compacted it, what did the plate and density tests read, and who accepted it.</div>
+  </div>
+</details>
+
+</main>
+
+<footer>
+  Informative summary for site use — compiled July 2026 from the LIDL QS Handbook 2023 and BBS 2021 (§3.2.2.2). The source documents and the project design govern in case of any difference. · Lidl LGZ Bozhurishte · Independent Technical Review
+</footer>
+
+<script>
+  const boxes = Array.from(document.querySelectorAll('input[type=checkbox]'));
+  const KEY = 'lidl_bozh_qa_checklist';
+  function load(){
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+    boxes.forEach(b => { b.checked = !!saved[b.id]; b.closest('li').classList.toggle('done', b.checked); });
+    update();
+  }
+  function save(){
+    const state = {};
+    boxes.forEach(b => state[b.id] = b.checked);
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function update(){
+    const total = boxes.length, done = boxes.filter(b => b.checked).length;
+    document.getElementById('fill').style.width = (total ? 100*done/total : 0) + '%';
+    document.getElementById('pct').textContent = done + ' / ' + total + ' checked';
+    document.querySelectorAll('details').forEach(d => {
+      const bs = d.querySelectorAll('input[type=checkbox]');
+      const dn = d.querySelectorAll('input[type=checkbox]:checked');
+      const c = d.querySelector('[data-count]');
+      if (c && bs.length) c.textContent = dn.length + '/' + bs.length;
+    });
+  }
+  boxes.forEach(b => b.addEventListener('change', () => {
+    b.closest('li').classList.toggle('done', b.checked);
+    save(); update();
+  }));
+  function resetAll(){
+    if(!confirm('Clear all checkmarks?')) return;
+    boxes.forEach(b => { b.checked = false; b.closest('li').classList.remove('done'); });
+    save(); update();
+  }
+  load();
+</script>
+</body>
+</html>
